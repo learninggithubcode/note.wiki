@@ -2,7 +2,7 @@
 * java
   * jvm
   * jvm内存分析工具
-    * jps
+    * [jps](java_jps)
     * jstat
 * 开发工具
   * eclipse

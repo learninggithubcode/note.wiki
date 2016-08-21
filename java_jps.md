@@ -19,3 +19,29 @@ drwxrwxrwt 4 root root  4096 Aug 21 19:55 ../
 root@AY140718114810245c7aZ:/tmp/hsperfdata_root#
 ```
 ## 使用
+jps命令格式：
+```
+jps [options] [hostid]
+```
+查看jps使用帮助：
+```
+root@AY140718114810245c7aZ:/tmp/hsperfdata_root# jps -help
+usage: jps [-help]
+       jps [-q] [-mlvV] [<hostid>]
+
+Definitions:
+    <hostid>:      <hostname>[:<port>]
+root@AY140718114810245c7aZ:/tmp/hsperfdata_root# 
+```
+jps工具主要选项及说明
+
+|      选项    |         作用           |
+| ------------ | --------------------- |
+|     -q       |只显示pid，不显示class名称,jar文件名和传递给main 方法的参数|
+|     -m       |输出传递给main 方法的参数|
+|     -l       |输出应用程序main class的完整package名 或者 应用程序的jar文件完整路径名|
+|     -v       |输出传递给JVM的参数|
+
+[^注]jps命令有个地方很不好，似乎只能显示当前用户的java进程，要显示其他用户的还是只能用unix/linux的ps命令
+
+

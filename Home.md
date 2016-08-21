@@ -1,7 +1,7 @@
 # 目录
 * java
   * jvm
-  * jvm内存分析工具
+  * jvm内存分析命令
     * [jps](java_jps)
     * [jstat](java_jstat)
 * 开发工具

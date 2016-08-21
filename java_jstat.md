@@ -17,3 +17,19 @@ jstat -<option> [-t] [-h<lines>] <vmid> [<interval> [<count>]]
 ```
 jstat -gc 5828 250 5
 ```
+
+## options
+|选项|作用|
+|----|----|
+|-class|监视类装载、卸载数量、总空间及类装载所耗费的时间|
+|–gc|监视Java堆状况，包括Eden区、2个Survivor区、老年代、永久代等的容量|
+|–gccapacity|监视内容与-gc基本相同，但输出主要关注Java堆各个区域使用到的最大和最小空间|
+|–gcutil|监视内容与-gc基本相同，但输出主要关注已使用空间占总空间的百分比|
+|–gccause|与-gcutil功能一样，但是会额外输出导致上一次GC产生的原因|
+|–gcnew|监视新生代GC的状况|
+|–gcnewcapacity|监视内容与-gcnew基本相同，输出主要关注使用到的最大和最小空间|
+|–gcold|监视老年代GC的状况|
+|–gcoldcapacity|监视内容与——gcold基本相同，输出主要关注使用到的最大和最小空间|
+|–gcpermcapacity|输出永久代使用到的最大和最小空间|
+|–compiler|输出JIT编译器编译过的方法、耗时等信息|
+|–printcompilation| 输出已经被JIT编译的方法|

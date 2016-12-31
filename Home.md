@@ -7,7 +7,7 @@
 * Spring
     * Spring Framework
     * Spring MVC
-    * Spring Boot
+    * [Spring Boot](spring_boot)
     * Spring session
     * Spring Batch
 * 开发工具

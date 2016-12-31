@@ -4,9 +4,12 @@
   * jvm内存分析命令
     * [jps](java_jps)
     * [jstat](java_jstat)
-* spring
-    * springmvc
-    * springboot
+* Spring
+    * Spring Framework
+    * Spring MVC
+    * Spring Boot
+    * Spring session
+    * Spring Batch
 * 开发工具
   * eclipse
   * idea

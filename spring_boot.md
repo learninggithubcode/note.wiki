@@ -59,3 +59,90 @@
     Spring Boot会自动扫描@SpringBootApplication所在类的同级包以及下级包里的Bean,建议Spring Boot项目的入口类放置在groupId+arctifactID组合的包名下。
 
 ----------
+# Spring Boot 核心
+## 基本配置
+### 入口类和@SpringBootApplication注解
+Spring Boot通常有一个名为*Application的入口类，入类中有一个main方法，这个main方法其实就是一个标准的Java应用的入口类方法。在main方法中使用SpringApplication.run(Class, args)来启动spring boo的应用项目。@SpringBootApplication是Spring Boot的核心注解，它是一个组合注解，查看源码如下：
+```java
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Inherited
+@SpringBootConfiguration
+@EnableAutoConfiguration
+@ComponentScan(excludeFilters = @Filter(type = FilterType.CUSTOM, classes = TypeExcludeFilter.class))
+public @interface SpringBootApplication {
+
+	Class<?>[] exclude() default {};
+
+	String[] excludeName() default {};
+
+	@AliasFor(annotation = ComponentScan.class, attribute = "basePackages")
+	String[] scanBasePackages() default {};
+
+	@AliasFor(annotation = ComponentScan.class, attribute = "basePackageClasses")
+	Class<?>[] scanBasePackageClasses() default {};
+
+}
+```
+
+### 关闭特定的自动配置
+Spring Boot为项目开发提供了好很多的自动配置，如果要关闭自动配置，可以使用@SpringBootApplication提供的exclude和excludeName参数，如下：
+```java
+@SpringApplication(exclude={DataSourceAutoConfiguration.class})
+```
+或
+```java
+@SpringApplication(excludeName={"DataSourceAutoConfiguration"})
+```
+
+### Banner配置
+#### Banner加载
+Spring Boot默认都是加载classpath下的Banner文件的，顺序是：
+1. banner.gif;
+2. banner.jpg;
+3. banner.png;
+4. banner.txt;
+5. 上面的都找不到的话，就使用Spring Boot默认的banner。
+
+#### Banner修改
+上面都是在classpath下加载banner文件，我们可以通过在配置文件application.properties中指定banner的位置：
+1. banner.location=;(这种方式可以指定任务的banner文件的位置，包括gif,jpg,png,txt)
+2. banner.image.location=,用于指定寻找 banner.(gif|jpg|png) 文件的位置.
+3. 其他定制，可以通过setBanner来设置定制的banner
+
+#### Banner关闭
+Banner.Mode 有三个值 CONSOLE, LOG, OFF, 默认为 CONSOLE, 可以用 OFF 关闭 Banner 显示, 或是 LOG 让 Banner 在应用 log 中显示。关闭banner如下两种方式：
+1. 在配置文件application.properties中加入：spring.main.banner-mode=OFF
+2. 在入口类中加入如下代码：
+```java
+new SpringApplicationBuilder(Application.class).bannerMode(Banner.Mode.OFF).run(args);
+```
+
+### 配置文件
+Spring boot使用一个全局的配置文件application.properties或application.yml，放置在classpath或classpath/config目录下。Spring boot不仅支持常规的properties配置文件还支持[yaml语言][1]配置的文件。Spring boot会按顺序在如下位置中加载application.properties:
+1. 入口类目录下的子目录config；
+2. 入口类目录；
+3. classpath下的子目录config;
+4. classpath
+  [1]: http://www.ruanyifeng.com/blog/2016/07/yaml.html?f=tt
+
+### xml配置
+Spring Boot提倡零配置，即无xml配置。如有xml配置文件，使用@ImportResource来加载：
+```java
+@ImportResource({"classpath:spring-aspect.xml","classpath:spring-transaction.xml"})
+@SpringBootApplication
+public class Application {
+    private static Logger logger = Logger.getLogger(Application.class);
+    
+    
+    /**
+     * Start
+     */
+    public static void main(String[] args)
+    {
+        SpringApplication.run(Application.class, args);
+        logger.info("SpringBoot Start Success");
+    }
+}
+```

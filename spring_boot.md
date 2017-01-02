@@ -51,10 +51,10 @@
 
 
 #### 注释
-1、添加Spring Boot的父级依赖，这样当前行项目就是Spring Boot项目了
-2、在dependencies添加Web支持的starter pom，添加Web的依赖。添加了spring-boot-starter-web依赖，会自动添加tomcat和Spring MVC的依赖，Spring Boot会对Tomcat和Spring MVC进行自动配置
-3、@RestController注解：是Spring提供的注解，是@Controller和@ResponseBody的结合体，两个标注合并起来的作用。
-4、@SpringBootApplication注解：是Spring boot的核心注解，组合了@SpringBootConfiguration、@EnableAutoConfiguration、@ComponentScan。其中，@SpringBootConfiguration又组合了@Configuration注解。在入口类上使用@SpringBootConfiguration+@EnableAutoConfiguration+@ComponentScan，效果等同于使用@SpringBootApplication。@EnableAutoConfiguration让Spring Boot根据类路径中的jar包依赖为当前项目进行自动配置。
+1. 添加Spring Boot的父级依赖，这样当前行项目就是Spring Boot项目了
+2. 在dependencies添加Web支持的starter pom，添加Web的依赖。添加了spring-boot-starter-web依赖，会自动添加tomcat和Spring MVC的依赖，Spring Boot会对Tomcat和Spring MVC进行自动配置
+3. @RestController注解：是Spring提供的注解，是@Controller和@ResponseBody的结合体，两个标注合并起来的作用。
+4. @SpringBootApplication注解：是Spring boot的核心注解，组合了@SpringBootConfiguration、@EnableAutoConfiguration、@ComponentScan。其中，@SpringBootConfiguration又组合了@Configuration注解。在入口类上使用@SpringBootConfiguration+@EnableAutoConfiguration+@ComponentScan，效果等同于使用@SpringBootApplication。@EnableAutoConfiguration让Spring Boot根据类路径中的jar包依赖为当前项目进行自动配置。
 
     Spring Boot会自动扫描@SpringBootApplication所在类的同级包以及下级包里的Bean,建议Spring Boot项目的入口类放置在groupId+arctifactID组合的包名下。
 

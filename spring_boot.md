@@ -99,22 +99,27 @@ Spring Boot为项目开发提供了好很多的自动配置，如果要关闭自
 ### Banner配置
 #### Banner加载
 Spring Boot默认都是加载classpath下的Banner文件的，顺序是：
+
 1. banner.gif;
 2. banner.jpg;
 3. banner.png;
 4. banner.txt;
 5. 上面的都找不到的话，就使用Spring Boot默认的banner。
 
+
 #### Banner修改
 上面都是在classpath下加载banner文件，我们可以通过在配置文件application.properties中指定banner的位置：
+
 1. banner.location=;(这种方式可以指定任务的banner文件的位置，包括gif,jpg,png,txt)
 2. banner.image.location=,用于指定寻找 banner.(gif|jpg|png) 文件的位置.
 3. 其他定制，可以通过setBanner来设置定制的banner
 
 #### Banner关闭
 Banner.Mode 有三个值 CONSOLE, LOG, OFF, 默认为 CONSOLE, 可以用 OFF 关闭 Banner 显示, 或是 LOG 让 Banner 在应用 log 中显示。关闭banner如下两种方式：
+
 1. 在配置文件application.properties中加入：spring.main.banner-mode=OFF
 2. 在入口类中加入如下代码：
+
 ```java
 new SpringApplicationBuilder(Application.class).bannerMode(Banner.Mode.OFF).run(args);
 ```
